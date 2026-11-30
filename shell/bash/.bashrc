@@ -119,3 +119,9 @@ fi
 if hash fzf 2>/dev/null; then
   eval "$(fzf --bash)"
 fi
+
+# gardenctl cli (Temporary)
+if command -v gardenctl >/dev/null 2>&1; then
+  source <(gardenctl rc bash)
+fi
+export KUBECONFIG="$(for f in "${HOME}"/.kube/gardener/* "${HOME}"/.kube/config; do [[ -f "$f" ]] && printf '%s:' "$f"; done)";

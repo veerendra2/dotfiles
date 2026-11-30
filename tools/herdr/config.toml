@@ -6,3 +6,6 @@ auto_switch = false
 
 [keys]
 prefix = "ctrl+a"
+
+[ui.toast]
+delivery = "terminal"

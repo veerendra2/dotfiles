@@ -82,3 +82,9 @@ fi
 if hash fzf 2>/dev/null; then
   eval "$(fzf --zsh)"
 fi
+
+# >>> sae-garden >>>
+if command -v gardenctl >/dev/null 2>&1; then
+  source <(gardenctl rc zsh)
+fi
+# <<< sae-garden <<<

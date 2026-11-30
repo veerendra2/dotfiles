@@ -47,12 +47,18 @@
     }
   },
   "permission": {
-    "edit": "allow",
+    "edit": {
+      "*": "allow",
+      "~/.ssh": "deny",
+      "~/.ssh/**": "deny"
+    },
     "list": "allow",
     "grep": "allow",
     "read": {
       "*": "allow",
-      "*.env*": "deny"
+      "*.env*": "deny",
+      "~/.ssh": "deny",
+      "~/.ssh/**": "deny"
     },
     "bash": {
       "rm -rf /*": "deny",
@@ -69,6 +75,10 @@
       "wc *": "allow",
       "pip*": "ask",
       "rm *": "ask"
+    },
+    "external_directory": {
+      "~/.ssh": "deny",
+      "~/.ssh/**": "deny"
     },
     "webfetch": "allow",
     "websearch": "allow",

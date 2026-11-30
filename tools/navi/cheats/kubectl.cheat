@@ -1,5 +1,8 @@
 % kubectl
 
+# Get all contexts
+kubectl config get-contexts -o name
+
 # Drain nodes
 kubectl drain <NODE_NAME> --ignore-daemonsets --delete-emptydir-data
 

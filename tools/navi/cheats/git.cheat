@@ -8,3 +8,6 @@ git update-index --skip-worktree <FILE>
 
 # Revert back previous local commit
 git reset --soft HEAD~1
+
+# Prune/delete local branches
+git fetch --prune

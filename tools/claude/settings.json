@@ -39,7 +39,7 @@
       "Bash(git reset --hard *)"
     ]
   },
-  "model": "ag/claude-sonnet-4-6",
+  "model": "@preset/deepseek-v4-1-flash-1017-deepinfra",
   "hooks": {
     "PreToolUse": [
       {
@@ -61,7 +61,6 @@
   },
   "enabledPlugins": {
     "gopls-lsp@claude-plugins-official": true,
-    "superpowers@claude-plugins-official": true,
     "andrej-karpathy-skills@karpathy-skills": true,
     "obsidian@obsidian-skills": true,
     "ponytail@ponytail": true,

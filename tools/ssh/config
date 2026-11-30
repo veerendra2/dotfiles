@@ -10,6 +10,11 @@ Host helium
   user veerendra
   forwardagent yes
 
+Host ghost
+  hostname 192.168.0.16
+  user Veerendra
+  forwardagent yes
+
 Host vbox
   hostname 127.0.0.1
   user veerendra
