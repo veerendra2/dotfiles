@@ -88,3 +88,4 @@ if command -v gardenctl >/dev/null 2>&1; then
   source <(gardenctl rc zsh)
 fi
 # <<< sae-garden <<<
+export KUBECONFIG="$(for f in "${HOME}"/.kube/gardener/* "${HOME}"/.kube/config; do [[ -f "$f" ]] && printf '%s:' "$f"; done)";
