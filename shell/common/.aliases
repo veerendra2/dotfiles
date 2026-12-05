@@ -34,6 +34,7 @@ alias localip='ip r | grep '^default' | awk '\''{print $9, $5}'\'''
 
 # Python
 alias pyserver="python3 -m http.server"
+alias python="python3 "
 
 # Vagrant
 alias vs="vagrant ssh"
