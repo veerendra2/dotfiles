@@ -77,32 +77,32 @@ contexts = [
 ]
 
 [helm]
-format = '[ $version](bold color_blue) '
+format = '[ $version](bold color_cyan) '
 
 [git_branch]
 format = '[on](color_gray) [$symbol$branch]($style) '
-style = 'bold color_purple'
+style = 'bold color_green'
 symbol = ' '
 truncation_length = 20
 truncation_symbol = '…'
 
 [git_status]
-style = 'color_red_1'
+style = 'color_yellow'
 format = '([$all_status$ahead_behind]($style) )'
 
 [python]
-format = '[${symbol}${pyenv_prefix}(${version})(\($virtualenv\) )]($style)'
+format = '[${symbol}${version}(\($virtualenv\))]($style) '
 pyenv_version_name = true
 style = 'color_aqua'
 symbol = ' '
 
 [nodejs]
-style = 'color_blue'
+style = 'color_green'
 symbol = ' '
 format = "[$symbol($version )]($style)"
 
 [golang]
-style = 'color_blue'
+style = 'color_cyan'
 symbol = ' '
 format = "[$symbol($version )]($style)"
 
@@ -112,7 +112,7 @@ symbol = ' '
 format = "[$symbol($version )]($style)"
 
 [ruby]
-style = 'color_blue'
+style = 'color_pink'
 symbol = ' '
 format = "[$symbol($version )]($style)"
 
@@ -132,7 +132,7 @@ symbol = '󰠅 '
 [terraform]
 disabled = false
 format = '[$symbol$version]($style) '
-style = 'bold color_purple'
+style = 'bold color_pink'
 symbol = '󱁢 '
 
 [docker_context]
@@ -147,7 +147,7 @@ detect_files = [
 disabled = false
 format = '[$symbol]($style) '
 only_with_files = true
-style = 'fg:#06969A'
+style = 'color_cyan'
 symbol = ' '
 
 [jobs]
@@ -166,9 +166,10 @@ utc_time_offset = 'local'
 [cmd_duration]
 format = '[󱫍 $duration]($style) '
 min_time = 500
-style = "color_cyan"
+style = 'color_orange'
 
 [vagrant]
+style = 'color_cyan'
 format = '[$symbol($version )]($style)'
 symbol = ' '
 version_format = 'v${raw}'
@@ -214,13 +215,14 @@ Windows = "󰍲"
 color_fg0 = '#fbf1c7'
 color_bg1 = '#3c3836'
 color_bg3 = '#665c54'
-color_gray = '#928374'
-color_blue = '#83a598'
-color_aqua = '#8ec07c'
-color_green = '#b8bb26'
-color_orange = '#fe8019'
-color_purple = '#d3869b'
-color_red = '#fb4934'
-color_red_1 = '#e06c75'
-color_yellow = '#fabd2f'
-color_cyan = '#56b6c2'
+color_gray = '#8a8480'
+color_blue = '#6f9fc7'
+color_cyan = '#5fb3c0'
+color_aqua = '#7fb8a4'
+color_green = '#a3b86c'
+color_yellow = '#d9a441'
+color_orange = '#d98a4e'
+color_red = '#d9605a'
+color_red_1 = '#d9605a'
+color_purple = '#b48ead'
+color_pink = '#c97b9b'
