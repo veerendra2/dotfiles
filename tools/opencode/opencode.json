@@ -44,6 +44,13 @@
         "kimi": {},
         "oc/qwen3.6-plus-free": {}
       }
+    },
+    "openrouter": {
+      "models": {
+        "@preset/deepseek-v4-1-flash-1017-deepinfra": {
+          "name": "Deepseek v4.1-flash 1017 DeepInfra"
+        }
+      }
     }
   },
   "permission": {
@@ -91,15 +98,11 @@
     "copilot-instructions.md"
   ],
   "mcp": {
-    "MCP_DOCKER": {
-      "type": "local",
+    "codebase-memory-mcp": {
       "command": [
-        "docker",
-        "mcp",
-        "gateway",
-        "run"
+        "~/.local/bin/codebase-memory-mcp"
       ],
-      "enabled": true
+      "type": "local"
     }
   }
 }
