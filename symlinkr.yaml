@@ -40,8 +40,8 @@ symlinks:
     recursive: true
   - ~/.config/navi/config.yaml: tools/navi/config.yaml
   - ~/.config/opencode/opencode.json: tools/opencode/opencode.json
-  - ~/.pi/agent/extensions/ollama.ts: tools/pi/extensions/ollama.ts
-  - ~/.pi/agent/settings.json: tools/pi/settings.json
+  - ~/.pi/agent: tools/pi
+    recursive: true
   - ~/.config/rtk/config.toml: tools/rtk/config.toml
   - ~/.config/starship/starship.toml: tools/starship/starship.toml
   - ~/.vim: tools/vim
