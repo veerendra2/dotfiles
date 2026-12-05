@@ -31,10 +31,13 @@ add_newline = true
 palette = "custom"
 
 [username]
-format = '[$user]($style) at '
+style_user = 'bold color_yellow'
+style_root = 'bold color_red'
+format = '[$user]($style)[ at ](color_gray)'
 
 [hostname]
-format = '[$hostname]($style) in '
+style = 'bold color_purple'
+format = '[$hostname]($style)[ in ](color_gray)'
 
 [shlvl]
 disabled = false
@@ -43,10 +46,10 @@ symbol = " "
 threshold = 3
 
 [directory]
-format = '[$path ]($style)[$read_only]($read_only_style)'
+format = '[$path]($style)[$read_only]($read_only_style) '
 read_only = "󱪨 "
-read_only_style = "red"
-style = 'bold color_aqua'
+read_only_style = 'color_red'
+style = 'bold color_blue'
 truncate_to_repo = false
 truncation_length = 3
 truncation_symbol = '…/'
@@ -74,11 +77,11 @@ contexts = [
 ]
 
 [helm]
-format = '[ $version](bold white) '
+format = '[ $version](bold color_blue) '
 
 [git_branch]
-format = '[on](white) [$symbol$branch ]($style)'
-style = 'color_green'
+format = '[on](color_gray) [$symbol$branch]($style) '
+style = 'bold color_purple'
 symbol = ' '
 truncation_length = 20
 truncation_symbol = '…'
@@ -90,26 +93,26 @@ format = '([$all_status$ahead_behind]($style) )'
 [python]
 format = '[${symbol}${pyenv_prefix}(${version})(\($virtualenv\) )]($style)'
 pyenv_version_name = true
-style = 'teal'
+style = 'color_aqua'
 symbol = ' '
 
 [nodejs]
-style = 'blue'
+style = 'color_blue'
 symbol = ' '
 format = "[$symbol($version )]($style)"
 
 [golang]
-style = 'blue'
+style = 'color_blue'
 symbol = ' '
 format = "[$symbol($version )]($style)"
 
 [rust]
-style = 'orange'
+style = 'color_orange'
 symbol = ' '
 format = "[$symbol($version )]($style)"
 
 [ruby]
-style = 'blue'
+style = 'color_blue'
 symbol = ' '
 format = "[$symbol($version )]($style)"
 
@@ -118,8 +121,8 @@ symbol = '󰏗 '
 
 [aws]
 symbol = ' '
-style = 'yellow'
-format = '[$symbol($profile)]($style)'
+style = 'color_yellow'
+format = '[$symbol($profile)]($style) '
 
 [azure]
 disabled = true
@@ -129,7 +132,7 @@ symbol = '󰠅 '
 [terraform]
 disabled = false
 format = '[$symbol$version]($style) '
-style = 'bold 105'
+style = 'bold color_purple'
 symbol = '󱁢 '
 
 [docker_context]
@@ -148,19 +151,20 @@ style = 'fg:#06969A'
 symbol = ' '
 
 [jobs]
-format = '[$symbol]($style)'
+format = '[$symbol]($style) '
 number_threshold = 1
-style = 'red'
+style = 'color_red'
 symbol = ' '
 
 [time]
 disabled = false
 format = '[󱑒 $time]($style) '
+style = 'color_gray'
 time_format = '%T'
 utc_time_offset = 'local'
 
 [cmd_duration]
-format = '[󱫍 $duration]($style)'
+format = '[󱫍 $duration]($style) '
 min_time = 500
 style = "color_cyan"
 
@@ -175,7 +179,7 @@ denied_msg = ' '
 disabled = false
 loaded_msg = ' '
 not_allowed_msg = '󰂭 '
-style = "bright-yellow"
+style = 'color_yellow'
 unloaded_msg = '󰿅 '
 
 [character]
@@ -210,12 +214,13 @@ Windows = "󰍲"
 color_fg0 = '#fbf1c7'
 color_bg1 = '#3c3836'
 color_bg3 = '#665c54'
-color_blue = '#458588'
-color_aqua = '#689d6a'
-color_green = '#98971a'
-color_orange = '#d65d0e'
-color_purple = '#b16286'
-color_red = '#cc241d'
+color_gray = '#928374'
+color_blue = '#83a598'
+color_aqua = '#8ec07c'
+color_green = '#b8bb26'
+color_orange = '#fe8019'
+color_purple = '#d3869b'
+color_red = '#fb4934'
 color_red_1 = '#e06c75'
-color_yellow = '#d79921'
+color_yellow = '#fabd2f'
 color_cyan = '#56b6c2'

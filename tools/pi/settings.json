@@ -1,0 +1,22 @@
+{
+  "defaultModel": "gemma4:latest",
+  "defaultProvider": "ollama",
+  "extensions": [
+    "-builtin:mcp"
+  ],
+  "lastChangelogVersion": "1.7.0",
+  "packages": [
+    "npm:pi-web-access",
+    "npm:pi-mcp-adapter",
+    "npm:pi-subagents",
+    "npm:pi-interactive-shell",
+    "npm:pi-ssh-remote"
+  ],
+  "theme": "dark",
+  "hideThinkingBlock": true,
+  "defaultThinkingLevel": "off",
+  "enabledModels": [
+    "ollama/gemma4:latest",
+    "openrouter/@preset/deepseek-v4-1-flash-1017-deepinfra"
+  ]
+}
