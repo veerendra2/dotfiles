@@ -66,7 +66,7 @@ curl -fsSL https://raw.githubusercontent.com/veerendra2/dotfiles/main/bootstrap 
 ### Windows
 
 ```powershell
-irm https://raw.githubusercontent.com/veerendra2/dotfiles/refactor-to-make-monorepo/windows/install.ps1 | iex
+irm https://raw.githubusercontent.com/veerendra2/dotfiles/main/windows/install.ps1 | iex
 ```
 
 ---

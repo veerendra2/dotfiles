@@ -14,9 +14,5 @@
   ],
   "theme": "dark",
   "hideThinkingBlock": true,
-  "defaultThinkingLevel": "off",
-  "enabledModels": [
-    "ollama/gemma4:latest",
-    "openrouter/@preset/deepseek-v4-1-flash-1017-deepinfra"
-  ]
+  "defaultThinkingLevel": "off"
 }
