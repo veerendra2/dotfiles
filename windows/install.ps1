@@ -1,5 +1,4 @@
-# Define URLs (using the active refactor branch for testing)
-$WingetfileUrl = "https://raw.githubusercontent.com/veerendra2/dotfiles/refactor-to-make-monorepo/windows/Wingetfile.json"
+$WingetfileUrl = "https://raw.githubusercontent.com/veerendra2/dotfiles/main/windows/Wingetfile.json"
 $TempPath = Join-Path $env:TEMP "Wingetfile.json"
 
 # 1. Download Wingetfile.json dynamically
