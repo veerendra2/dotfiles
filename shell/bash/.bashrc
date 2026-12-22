@@ -96,6 +96,11 @@ if hash kubectl 2>/dev/null; then
 	source <(kubectl completion bash)
 fi
 
+# omp completion
+if hash omp 2>/dev/null; then
+	eval "$(omp completions bash)"
+fi
+
 if hash thefuck 2>/dev/null; then
   eval $(thefuck --alias)
 fi

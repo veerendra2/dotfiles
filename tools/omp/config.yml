@@ -1,0 +1,33 @@
+modelRoles:
+  default: openrouter/@preset/deepseek-v4-1-flash-1214
+  dictation: local/fluid-speech-pro
+  speech: local/phonon-31m
+
+stt:
+  enabled: true
+  language: en
+  submitTrigger: never
+
+speech:
+  enabled: true
+
+display:
+  usage:
+    enabled: true
+    items:
+      - turn.time
+      - turn.tokens
+      - turn.cost
+statusLine:
+  preset: default
+
+composer:
+  shape: claude
+
+theme:
+  dark: titanium
+memory:
+  backend: local
+update:
+  auto: false
+setupVersion: 3

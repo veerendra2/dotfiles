@@ -47,8 +47,8 @@
     },
     "openrouter": {
       "models": {
-        "@preset/deepseek-v4-1-flash-1017-deepinfra": {
-          "name": "Deepseek v4.1-flash 1017 DeepInfra"
+        "@preset/deepseek-v4-1-flash-1214": {
+          "name": "Deepseek v4.1-flash 1214"
         }
       }
     }
