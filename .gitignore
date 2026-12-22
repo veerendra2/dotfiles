@@ -20,5 +20,7 @@ tools/ghostty/local
 
 .ssh/*
 !.ssh/config
+
+tools/omp/config.yml.lock
 .superpowers/
 docs/superpowers/
