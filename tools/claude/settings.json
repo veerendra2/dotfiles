@@ -31,15 +31,9 @@
       "Read(./.aws/**)",
       "Read(./.ssh/**)"
     ],
-    "ask": [
-      "Bash(curl *)",
-      "Bash(sudo *)",
-      "Bash(git push *)",
-      "Bash(git force-push *)",
-      "Bash(git reset --hard *)"
-    ]
+    "ask": ["Bash(sudo *)"]
   },
-  "model": "@preset/deepseek-v4-1-flash-1017-deepinfra",
+  "model": "fable",
   "hooks": {
     "PreToolUse": [
       {
@@ -65,7 +59,7 @@
     ],
     "PostToolUse": [
       {
-        "matcher": "Read",
+        "matcher": "Read|mcp__.*codebase-memory-mcp__.*",
         "hooks": [
           {
             "type": "command",
