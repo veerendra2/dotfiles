@@ -1,7 +1,20 @@
 modelRoles:
-  default: openrouter/@preset/deepseek-v4-1-flash-1214
   dictation: local/fluid-speech-pro
   speech: local/phonon-31m
+  tiny: local/lfm2.5-230m
+  memory: local/lfm2-1.2b
+  judge: local/lfm2-1.2b
+
+async:
+  widgets: false
+
+retry:
+  fallbackChains:
+    tiny: []
+    memory: []
+    speech: []
+    dictation: []
+    judge: []
 
 stt:
   enabled: true
