@@ -1,0 +1,6 @@
+% ssh, tunnel, wireguard, wg-easy, adguard
+
+# SSH tunnel for wg-easy and AdGuard
+ssh -L 51821:127.0.0.1:51821 -L 3000:127.0.0.1:3000 <server>
+
+$ server: printf '%s\n' wg1-ams wg1-hyd wg2-hyd

@@ -4,6 +4,8 @@ modelRoles:
   tiny: local/lfm2.5-230m
   memory: local/lfm2-1.2b
   judge: local/lfm2-1.2b
+  smol: ollama/gemma4:latest
+  default: openrouter/z-ai/glm-5.3:free:high
 
 async:
   widgets: false
@@ -15,6 +17,7 @@ retry:
     speech: []
     dictation: []
     judge: []
+    smol: []
 
 stt:
   enabled: true
