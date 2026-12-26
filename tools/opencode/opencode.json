@@ -56,8 +56,7 @@
   "permission": {
     "edit": {
       "*": "allow",
-      "*.env": "deny",
-      "*.env.*": "deny",
+      "*.env*": "deny",
       "*.extra": "deny",
       "secrets": "deny",
       "secrets/**": "deny",
@@ -98,8 +97,7 @@
     "grep": "allow",
     "read": {
       "*": "allow",
-      "*.env": "deny",
-      "*.env.*": "deny",
+      "*.env*": "deny",
       "*.extra": "deny",
       "secrets": "deny",
       "secrets/**": "deny",
