@@ -19,6 +19,9 @@ toolInterceptor:
     - tools: [read, grep, find, glob, bash, eval]
       pattern: '(^|[\s"/\\\x27])\.env(?:\.[^\s"/\\\x27]+)?(?=$|[\s"/\\\x27,;|&)])'
       message: "Reading .env files is blocked. Ask before accessing environment files."
+    - tools: [read, grep, find, glob, bash, eval]
+      pattern: '(^|[\s"/\\\x27])\.extra(?=$|[\s"/\\\x27,;|&)])'
+      message: "Reading .extra files is blocked. Ask before accessing local shell overrides."
     - tools: [read, find, glob, bash, eval]
       pattern: '(^|[\s"/\\\x27])(?:\.aws(?=$|[\s"/\\\x27,;|&)])|secrets[/\\])'
       message: "Reading .aws or secrets/ is blocked. Ask before accessing credential files."

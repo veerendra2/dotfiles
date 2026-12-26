@@ -2,7 +2,7 @@ import * as path from "node:path"
 import type { ExtensionAPI, ToolCallEvent } from "@earendil-works/pi-coding-agent"
 
 const SENSITIVE_TEXT =
-  /(^|[\s"'/\\=])\.env(?:\.[^\s"'/\\=]+)?(?=$|[\s"'/\\=,;|&])|(^|[\s"'/\\=])(?:\.aws|\.ssh)(?=$|[\s"'/\\=,;|&:])|(^|[\s"'/\\=])secrets[/\\]/
+  /(^|[\s"'/\\=])\.env(?:\.[^\s"'/\\=]+)?(?=$|[\s"'/\\=,;|&])|(^|[\s"'/\\=])\.extra(?=$|[\s"'/\\=,;|&])|(^|[\s"'/\\=])(?:\.aws|\.ssh)(?=$|[\s"'/\\=,;|&:])|(^|[\s"'/\\=])secrets[/\\]/
 
 const FILE_TOOLS = new Set(["read", "edit", "write", "grep", "find", "ls"])
 const SHELL_TOOLS = new Set(["bash", "powershell"])
@@ -10,7 +10,7 @@ const SHELL_TOOLS = new Set(["bash", "powershell"])
 function isSensitivePath(input: string, cwd: string): boolean {
   const resolved = path.resolve(cwd, input)
   const base = path.basename(resolved)
-  if (base === ".env" || base.startsWith(".env.")) return true
+  if (base === ".env" || base.startsWith(".env.") || base === ".extra") return true
   const parts = resolved.split(path.sep).filter(Boolean)
   if (parts.some((part) => part === ".aws" || part === ".ssh")) return true
   const rel = path.relative(cwd, resolved)
@@ -47,7 +47,7 @@ export default function pathGuard(pi: ExtensionAPI) {
     const cwd = ctx.cwd
     const blocked = () => ({
       block: true,
-      reason: "Access to .env files, secrets/, .aws/, or .ssh/ is blocked.",
+      reason: "Access to .env/.extra files, secrets/, .aws/, or .ssh/ is blocked.",
     })
 
     const filePath = pathInput(event)
