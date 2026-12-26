@@ -5,7 +5,23 @@ modelRoles:
   memory: local/lfm2-1.2b
   judge: local/lfm2-1.2b
   smol: ollama/gemma4:latest
-  default: openrouter/z-ai/glm-5.3:free:high
+
+tools:
+  restrictedFolders:
+    - ~/.ssh
+    - ~/.aws
+    - ./secrets
+    - ./.aws
+
+toolInterceptor:
+  enabled: true
+  rules:
+    - tools: [read, grep, find, glob, bash, eval]
+      pattern: '(^|[\s"/\\\x27])\.env(?:\.[^\s"/\\\x27]+)?(?=$|[\s"/\\\x27,;|&)])'
+      message: "Reading .env files is blocked. Ask before accessing environment files."
+    - tools: [read, find, glob, bash, eval]
+      pattern: '(^|[\s"/\\\x27])(?:\.aws(?=$|[\s"/\\\x27,;|&)])|secrets[/\\])'
+      message: "Reading .aws or secrets/ is blocked. Ask before accessing credential files."
 
 async:
   widgets: false
@@ -36,6 +52,15 @@ display:
       - turn.cost
 statusLine:
   preset: default
+  compactThinkingLevel: false
+  segmentOptions:
+    model:
+      showProvider: true
+      showThinkingLevel: true
+    path:
+      abbreviate: true
+    git:
+      showBranch: true
 
 composer:
   shape: claude
@@ -47,3 +72,4 @@ memory:
 update:
   auto: false
 setupVersion: 3
+hideThinkingBlock: true

@@ -25,11 +25,25 @@
       "WebSearch"
     ],
     "deny": [
-      "Bash(rm -rf *)",
-      "Read(./.env*)",
+      "Bash(rm -rf /)",
+      "Read(.env)",
+      "Read(.env.*)",
       "Read(./secrets/**)",
       "Read(./.aws/**)",
-      "Read(./.ssh/**)"
+      "Read(./.ssh/**)",
+      "Read(~/.aws)",
+      "Read(~/.aws/**)",
+      "Read(~/.ssh)",
+      "Read(~/.ssh/**)",
+      "Edit(.env)",
+      "Edit(.env.*)",
+      "Edit(./secrets/**)",
+      "Edit(./.aws/**)",
+      "Edit(./.ssh/**)",
+      "Edit(~/.aws)",
+      "Edit(~/.aws/**)",
+      "Edit(~/.ssh)",
+      "Edit(~/.ssh/**)"
     ],
     "ask": ["Bash(sudo *)"]
   },

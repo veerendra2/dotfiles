@@ -56,14 +56,39 @@
   "permission": {
     "edit": {
       "*": "allow",
+      "*.env": "deny",
+      "*.env.*": "deny",
+      "secrets": "deny",
+      "secrets/**": "deny",
+      ".aws": "deny",
+      ".aws/**": "deny",
+      "~/.aws": "deny",
+      "~/.aws/**": "deny",
       "~/.ssh": "deny",
       "~/.ssh/**": "deny"
     },
-    "list": "allow",
+    "list": {
+      "*": "allow",
+      "secrets": "deny",
+      "secrets/**": "deny",
+      ".aws": "deny",
+      ".aws/**": "deny",
+      "~/.aws": "deny",
+      "~/.aws/**": "deny",
+      "~/.ssh": "deny",
+      "~/.ssh/**": "deny"
+    },
     "grep": "allow",
     "read": {
       "*": "allow",
-      "*.env*": "deny",
+      "*.env": "deny",
+      "*.env.*": "deny",
+      "secrets": "deny",
+      "secrets/**": "deny",
+      ".aws": "deny",
+      ".aws/**": "deny",
+      "~/.aws": "deny",
+      "~/.aws/**": "deny",
       "~/.ssh": "deny",
       "~/.ssh/**": "deny"
     },
@@ -84,6 +109,8 @@
       "rm *": "ask"
     },
     "external_directory": {
+      "~/.aws": "deny",
+      "~/.aws/**": "deny",
       "~/.ssh": "deny",
       "~/.ssh/**": "deny"
     },
