@@ -12,6 +12,7 @@ tools:
     - ~/.aws
     - ./secrets
     - ./.aws
+    - ./.ssh
 
 toolInterceptor:
   enabled: true
