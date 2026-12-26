@@ -17,14 +17,17 @@ toolInterceptor:
   enabled: true
   rules:
     - tools: [read, grep, find, glob, bash, eval]
-      pattern: '(^|[\s"/\\\x27])\.env(?:\.[^\s"/\\\x27]+)?(?=$|[\s"/\\\x27,;|&)])'
+      pattern: '(^|[\s"\x27`$(){}<>|&;=,:/\\*?])\.env(?:\.[^\s"\x27`$(){}<>|&;=,:/\\]+)?(?=$|[\s"\x27`$(){}<>|&;=,:/\\*?])'
       message: "Reading .env files is blocked. Ask before accessing environment files."
     - tools: [read, grep, find, glob, bash, eval]
-      pattern: '(^|[\s"/\\\x27])\.extra(?=$|[\s"/\\\x27,;|&)])'
+      pattern: '(^|[\s"\x27`$(){}<>|&;=,:/\\*?])\.extra(?=$|[\s"\x27`$(){}<>|&;=,:/\\*?])'
       message: "Reading .extra files is blocked. Ask before accessing local shell overrides."
-    - tools: [read, find, glob, bash, eval]
-      pattern: '(^|[\s"/\\\x27])(?:\.aws(?=$|[\s"/\\\x27,;|&)])|secrets[/\\])'
-      message: "Reading .aws or secrets/ is blocked. Ask before accessing credential files."
+    - tools: [read, grep, find, glob, bash, eval]
+      pattern: '(^|[\s"\x27`$(){}<>|&;=,:/\\*?])(?:\.aws|\.ssh|secrets)(?=$|[\s"\x27`$(){}<>|&;=,:/\\*?])'
+      message: "Reading .aws, .ssh, or secrets paths is blocked. Ask before accessing credential files."
+    - tools: [edit, write, ast_edit]
+      pattern: '(?:^|.*[/\\])(?:\.env(?:\.[^/\\]+)?|\.extra|\.aws|\.ssh|secrets)(?:[/\\].*)?$'
+      message: "Writing .env/.extra files or credential paths is blocked. Ask before modifying sensitive paths."
 
 async:
   widgets: false
