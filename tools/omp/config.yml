@@ -5,7 +5,38 @@ modelRoles:
   memory: local/lfm2-1.2b
   judge: local/lfm2-1.2b
   smol: ollama/gemma4:latest
-  default: openrouter/z-ai/glm-5.3:free:high
+
+tools:
+  restrictedFolders:
+    - ~/.ssh
+    - ~/.aws
+    - ./secrets
+    - ./.aws
+    - ./.ssh
+
+toolInterceptor:
+  enabled: true
+  rules:
+    - tools: [read, grep, find, glob, ast_grep, bash, eval]
+      flags: i
+      pattern: '(^|[\s"\x27`$(){}<>|&;=,:/\\*?@])(?:\.env(?:\.[^\s"\x27`$(){}<>|&;=,:/\\*?@]+)?|\.envrc)(?=$|[\s"\x27`$(){}<>|&;=,:/\\*?@])'
+      message: "Reading .env files is blocked. Ask before accessing environment files."
+    - tools: [read, grep, find, glob, ast_grep, bash, eval]
+      flags: i
+      pattern: '(^|[\s"\x27`$(){}<>|&;=,:/\\*?@])\.extra(?=$|[\s"\x27`$(){}<>|&;=,:/\\*?@])'
+      message: "Reading .extra files is blocked. Ask before accessing local shell overrides."
+    - tools: [read, grep, find, glob, ast_grep, bash, eval]
+      flags: i
+      pattern: '(^|[\s"\x27`$(){}<>|&;=,:/\\*?@])(?:\.aws|\.ssh|secrets)(?=$|[\s"\x27`$(){}<>|&;=,:/\\*?@])'
+      message: "Reading .aws, .ssh, or secrets paths is blocked. Ask before accessing credential files."
+    - tools: [edit, write, ast_edit]
+      flags: i
+      pattern: '(?:^|.*[/\\])(?:\.env(?:\.[^/\\]+)?|\.envrc|\.extra|\.aws|\.ssh|secrets)(?:[/\\].*)?$'
+      message: "Writing .env/.envrc/.extra files or credential paths is blocked. Ask before modifying sensitive paths."
+    - tools: [edit]
+      flags: i
+      pattern: '(?:^|\n)\[[^\]\n]*(?:\.env(?:\.[^/\\\]#\n]+)?|\.envrc|\.extra|\.aws|\.ssh|secrets)#[0-9a-f]{4}\](?=\s*(?:\n|$))'
+      message: "Editing .env/.envrc/.extra files or credential paths is blocked. Ask before modifying sensitive paths."
 
 async:
   widgets: false
@@ -25,7 +56,7 @@ stt:
   submitTrigger: never
 
 speech:
-  enabled: true
+  enabled: false
 
 display:
   usage:
@@ -35,7 +66,30 @@ display:
       - turn.tokens
       - turn.cost
 statusLine:
-  preset: default
+  preset: custom
+  leftSegments:
+    - vim
+    - model
+    - mode
+    - path
+    - git
+    - token_in
+    - token_out
+    - token_total
+    - cost
+    - context_pct
+    - pr
+  rightSegments:
+    - session_name
+  compactThinkingLevel: false
+  segmentOptions:
+    model:
+      showProvider: true
+      showThinkingLevel: true
+    path:
+      abbreviate: true
+    git:
+      showBranch: true
 
 composer:
   shape: claude
@@ -47,3 +101,4 @@ memory:
 update:
   auto: false
 setupVersion: 3
+hideThinkingBlock: true

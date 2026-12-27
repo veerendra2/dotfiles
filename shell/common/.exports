@@ -39,6 +39,14 @@ export GOPATH="${HOME}/go"
 export NAVI_CONFIG="${HOME}/.config/navi/config.yaml"
 export EDITOR=vim
 
+# Local omp settings overlay (untracked, machine-specific)
+if [[ -f "${HOME}/.omp/agent/config.local.yml" ]]; then
+  case ":${PI_CONFIG_FILES:-}:" in
+    *":${HOME}/.omp/agent/config.local.yml:"*) ;;
+    *) export PI_CONFIG_FILES="${HOME}/.omp/agent/config.local.yml${PI_CONFIG_FILES:+:${PI_CONFIG_FILES}}" ;;
+  esac
+fi
+
 # Disable AI integration for pay-respects
 # https://github.com/iffse/pay-respects#ai-integration
 export _PR_AI_DISABLE=1
