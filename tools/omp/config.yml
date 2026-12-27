@@ -18,17 +18,25 @@ toolInterceptor:
   enabled: true
   rules:
     - tools: [read, grep, find, glob, ast_grep, bash, eval]
-      pattern: '(^|[\s"\x27`$(){}<>|&;=,:/\\*?])\.env(?:\.[^\s"\x27`$(){}<>|&;=,:/\\]+)?(?=$|[\s"\x27`$(){}<>|&;=,:/\\*?])'
+      flags: i
+      pattern: '(^|[\s"\x27`$(){}<>|&;=,:/\\*?@])(?:\.env(?:\.[^\s"\x27`$(){}<>|&;=,:/\\*?@]+)?|\.envrc)(?=$|[\s"\x27`$(){}<>|&;=,:/\\*?@])'
       message: "Reading .env files is blocked. Ask before accessing environment files."
     - tools: [read, grep, find, glob, ast_grep, bash, eval]
-      pattern: '(^|[\s"\x27`$(){}<>|&;=,:/\\*?])\.extra(?=$|[\s"\x27`$(){}<>|&;=,:/\\*?])'
+      flags: i
+      pattern: '(^|[\s"\x27`$(){}<>|&;=,:/\\*?@])\.extra(?=$|[\s"\x27`$(){}<>|&;=,:/\\*?@])'
       message: "Reading .extra files is blocked. Ask before accessing local shell overrides."
     - tools: [read, grep, find, glob, ast_grep, bash, eval]
-      pattern: '(^|[\s"\x27`$(){}<>|&;=,:/\\*?])(?:\.aws|\.ssh|secrets)(?=$|[\s"\x27`$(){}<>|&;=,:/\\*?])'
+      flags: i
+      pattern: '(^|[\s"\x27`$(){}<>|&;=,:/\\*?@])(?:\.aws|\.ssh|secrets)(?=$|[\s"\x27`$(){}<>|&;=,:/\\*?@])'
       message: "Reading .aws, .ssh, or secrets paths is blocked. Ask before accessing credential files."
     - tools: [edit, write, ast_edit]
-      pattern: '(?:^|.*[/\\])(?:\.env(?:\.[^/\\]+)?|\.extra|\.aws|\.ssh|secrets)(?:[/\\].*)?$'
-      message: "Writing .env/.extra files or credential paths is blocked. Ask before modifying sensitive paths."
+      flags: i
+      pattern: '(?:^|.*[/\\])(?:\.env(?:\.[^/\\]+)?|\.envrc|\.extra|\.aws|\.ssh|secrets)(?:[/\\].*)?$'
+      message: "Writing .env/.envrc/.extra files or credential paths is blocked. Ask before modifying sensitive paths."
+    - tools: [edit]
+      flags: i
+      pattern: '(?:^|\n)\[[^\]\n]*(?:\.env(?:\.[^/\\\]#\n]+)?|\.envrc|\.extra|\.aws|\.ssh|secrets)#[0-9a-f]{4}\](?=\s*(?:\n|$))'
+      message: "Editing .env/.envrc/.extra files or credential paths is blocked. Ask before modifying sensitive paths."
 
 async:
   widgets: false

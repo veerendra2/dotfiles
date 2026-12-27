@@ -133,6 +133,18 @@
       "rm *": "ask"
     },
     "external_directory": {
+      "secrets": "deny",
+      "secrets/**": "deny",
+      "*/secrets": "deny",
+      "*/secrets/**": "deny",
+      ".aws": "deny",
+      ".aws/**": "deny",
+      "*/.aws": "deny",
+      "*/.aws/**": "deny",
+      ".ssh": "deny",
+      ".ssh/**": "deny",
+      "*/.ssh": "deny",
+      "*/.ssh/**": "deny",
       "~/.aws": "deny",
       "~/.aws/**": "deny",
       "~/.ssh": "deny",
