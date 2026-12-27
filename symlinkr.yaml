@@ -29,6 +29,8 @@ symlinks:
   ############################
   - ~/.claude: tools/claude
     recursive: true
+  - ~/.claude/skills: tools/skills
+    recursive: true
   - ~/.config/direnv/direnv.toml: tools/direnv/direnv.toml
   - ~/.config/ghostty: tools/ghostty
     recursive: true
@@ -40,9 +42,15 @@ symlinks:
     recursive: true
   - ~/.config/navi/config.yaml: tools/navi/config.yaml
   - ~/.config/opencode/opencode.json: tools/opencode/opencode.json
+  - ~/.config/opencode/skills: tools/skills
+    recursive: true
   - ~/.omp/agent: tools/omp
     recursive: true
+  - ~/.omp/agent/skills: tools/skills
+    recursive: true
   - ~/.pi/agent: tools/pi
+    recursive: true
+  - ~/.pi/agent/skills: tools/skills
     recursive: true
   - ~/.config/rtk/config.toml: tools/rtk/config.toml
   - ~/.config/starship/starship.toml: tools/starship/starship.toml

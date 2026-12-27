@@ -48,7 +48,7 @@ stt:
   submitTrigger: never
 
 speech:
-  enabled: true
+  enabled: false
 
 display:
   usage:
